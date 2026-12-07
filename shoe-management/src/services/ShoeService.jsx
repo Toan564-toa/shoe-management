@@ -10,7 +10,7 @@ export const getAllShoes = async () => {
     return response.json()
 }
 
-export const getShoeById = async ({id}) => {
+export const getShoeById = async (id) => {
     const response = await fetch(`${API_URL}/shoes/${id}`,{
         method: "GET",
         headers: {
@@ -20,7 +20,7 @@ export const getShoeById = async ({id}) => {
     return response.json()
 }
 
-export const createShoe = async ({data}) => {
+export const createShoe = async (data) => {
     const response = await fetch(`${API_URL}/shoes/`,{
         method: "POST",
         headers: {
@@ -31,7 +31,7 @@ export const createShoe = async ({data}) => {
     return response.json()
 }
 
-export const updateShoeById = async ({id,data}) => {
+export const updateShoeById = async (id,data) => {
     const response = await fetch(`${API_URL}/shoes/${id}`,{
         method: "PUT",
         headers: {
@@ -42,7 +42,7 @@ export const updateShoeById = async ({id,data}) => {
     return response.json()
 }
 
-export const deleteShoeById = async ({id}) => {
+export const deleteShoeById = async (id) => {
     const response = await fetch(`${API_URL}/shoes/${id}`,{
         method: "DELETE",
     })

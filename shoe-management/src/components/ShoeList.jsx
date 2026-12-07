@@ -1,4 +1,6 @@
-const ShoeList = ({ data }) => {
+import { deleteShoeById } from "../services/ShoeService";
+
+const ShoeList = ({ data, onSuccess }) => {
   console.log("data: ", data);
 
   //     {
@@ -13,6 +15,22 @@ const ShoeList = ({ data }) => {
   //     "updatedAt": "2026-12-05T12:58:47.064Z",
   //     "__v": 0
   // }
+
+  const handleDelete = async (id) => {
+    if (confirm("Bạn có chắc muốn xóa??")) {
+      const res = await deleteShoeById(id);
+      if (!res) {
+        return alert("Xóa thất bại!");
+      }
+      alert("Xóa thành công!");
+      onSuccess();
+    }
+  };
+
+  const handleUpdate = (id) => {
+    console.log("id: ", id);
+  };
+
   return (
     <>
       <table>
@@ -39,8 +57,8 @@ const ShoeList = ({ data }) => {
               <td>{item.price}</td>
               <td>{item.quantity}</td>
               <td>
-                <button >Sửa</button>
-                <button >Xóa</button>
+                <button onClick={() => handleUpdate(item._id)}>Sửa</button>
+                <button onClick={() => handleDelete(item._id)}>Xóa</button>
               </td>
             </tr>
           ))}
