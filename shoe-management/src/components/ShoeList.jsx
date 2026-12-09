@@ -1,6 +1,6 @@
 import { deleteShoeById } from "../services/ShoeService";
 
-const ShoeList = ({ data, onSuccess }) => {
+const ShoeList = ({ data, onSuccess, onHandleUpdate}) => {
   console.log("data: ", data);
 
   //     {
@@ -28,7 +28,7 @@ const ShoeList = ({ data, onSuccess }) => {
   };
 
   const handleUpdate = (id) => {
-    console.log("id: ", id);
+    onHandleUpdate(id)
   };
 
   return (

@@ -1,21 +1,48 @@
-import { useState } from "react";
-import { createShoe } from "../services/ShoeService";
+import { useEffect, useState } from "react";
+import {
+  createShoe,
+  getShoeById,
+  updateShoeById,
+} from "../services/ShoeService";
 
-const ShoeForm = ({ onSuccess }) => {
+const ShoeForm = ({ onSuccess, updateData }) => {
   const [name, setName] = useState("");
   const [brand, setBrand] = useState("");
   const [color, setColor] = useState("");
   const [price, setPrice] = useState(0);
   const [quantity, setQuantity] = useState(0);
   const [size, setSize] = useState("");
+  const [dataU, setDataU] = useState([]);
+
+  const fetchData = async () => {
+    if (updateData) {
+      const res = await getShoeById(updateData);
+      return setDataU(res?.data || []);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [updateData]);
+
+  useEffect(() => {
+    if (dataU) {
+      setName(dataU?.name);
+      setBrand(dataU?.brand);
+      setColor(dataU?.color);
+      setPrice(dataU?.price);
+      setSize(dataU?.size);
+      setQuantity(dataU?.quantity);
+    }
+  }, [dataU]);
 
   const resetForm = () => {
     setName("");
     setBrand("");
     setColor("");
-    setPrice("");
+    setPrice(0);
     setSize("");
-    setQuantity("");
+    setQuantity(0);
   };
 
   const onSubmit = async (e) => {
@@ -31,11 +58,20 @@ const ShoeForm = ({ onSuccess }) => {
     };
     console.log("obj: ", obj);
     try {
-      const res = await createShoe(obj);
+      let res;
+      if (updateData) {
+        res = await updateShoeById(updateData, obj);
+      } else {
+        res = await createShoe(obj);
+      }
       if (!res) {
         return alert("Thêm thất bại!");
       }
-      alert("Thêm thành công!");
+      if (updateData) {
+        alert("Cập nhật thành công!");
+      } else {
+        alert("Thêm thành công!");
+      }
       onSuccess();
       resetForm();
     } catch (error) {

@@ -11,6 +11,7 @@ export const getAllShoes = async () => {
 }
 
 export const getShoeById = async (id) => {
+    // console.log("id: ", id)
     const response = await fetch(`${API_URL}/shoes/${id}`,{
         method: "GET",
         headers: {
